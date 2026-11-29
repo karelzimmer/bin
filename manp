@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # #############################################################################
-# SPDX-FileComment: Open a man page in Yelp (GNOME Help)
+# SPDX-FileComment: Man page viewer (PDF)
 #
 # SPDX-FileCopyrightText: Karel Zimmer <info@karelzimmer.nl>
 # SPDX-License-Identifier: CC0-1.0
 # #############################################################################
 # Created with the help of Gemini (Google, 2026).
 
-# Install the Dutch man page for mang in the local user database.
-mkdir --parents ~/.local/share/man/man1
-cp ~/bin/mang.1 ~/.local/share/man/man1
+# Installeer de Nederlandse man-pagina voor manp in de lokale
+# gebruikersdatabase.
+mkdir --parents ~/.local/share/man/nl/man1
+cp ~/bin/manp.1 ~/.local/share/man/nl/man1
 mandb --user-db &> /dev/null
 
 usage() {
@@ -17,7 +18,7 @@ usage() {
 Gebruik: ${0##*/} [SECTIE] PAGINA
          ${0##*/} 'PAGINA(SECTIE)'
 
-Open een man-pagina in Yelp (GNOME Help).
+Opent een man-pagina als opgemaakte PDF.
 
 Opties:
   -h, --help    Toon deze hulptekst en sluit af
@@ -42,13 +43,13 @@ case "$1" in
 esac
 
 if [[ $# -eq 1 ]]; then
-    # Extract page and section from the format 'PAGINA(SECTIE)'.
-    # This approach uses a regular expression match to extract the page and
-    # section into BASH_REMATCH.
+    # Splits de pagina en sectie uit het formaat 'PAGINA(SECTIE)'.
+    # Deze aanpak gebruikt een reguliere expressie om de pagina en
+    # sectie in BASH_REMATCH te extraheren.
     # if [[ "$1" =~ ^([^(]+)\(([^)]+)\)$ ]]; then
     #     page="${BASH_REMATCH[1]}"
     #     section="${BASH_REMATCH[2]}"
-    # This approach uses Bash parameter expansion.
+    # Deze aanpak gebruikt Bash-parameterexpansie.
     if [[ "$1" == *\(*\) ]]; then
         page=${1%%(*}
         section=${1#*(}
@@ -71,4 +72,11 @@ if ! man -w ${section:+$section} "$page" &> /dev/null; then
     exit 1
 fi
 
-yelp "man:$page($section)" &> /dev/null &
+tmp_pdf=$(mktemp "/tmp/man-${page}${section:+.$section}.XXXXXX.pdf")
+man --troff-device=pdf ${section:+"$section"} "$page" > "$tmp_pdf"
+
+(
+    xdg-open "$tmp_pdf" &> /dev/null
+    sleep 10
+    rm --force "$tmp_pdf"
+) &

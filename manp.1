@@ -1,35 +1,48 @@
 .\"# ##########################################################################
-.\"# SPDX-FileComment: Man page for mang (Dutch)
+.\"# SPDX-FileComment: Man page for manp (Dutch)
 .\"#
 .\"# SPDX-FileCopyrightText: Karel Zimmer <info@karelzimmer.nl>
 .\"# SPDX-License-Identifier: CC0-1.0
 .\"# ###########################################################################
 .\"# Created with the help of Gemini (Google, 2026).
 
-.TH "MANG" "1" "4.2.1" "mang" "Gebruikersopdrachten"
+.TH "MANP" "1" "4.2.1" "manp" "Gebruikersopdrachten"
 
 .SH NAAM
-mang \- open een man-pagina in Yelp (GNOME Help)
+manp \- open een man-pagina als opgemaakte PDF
 
 .SH SAMENVATTING
-.B mang
+.B manp
 .RI [ sectie ]
 .I pagina
 .br
-.B mang
+.B manp
 .IB 'pagina ( sectie )'
 .br
-.B mang
+.B manp
 .RB [ \-h | \-\-help ]
 
 .SH BESCHRIJVING
-.B mang
-opent de opgegeven Linux man-pagina in de grafische help-viewer
-.BR yelp (1)
-op de achtergrond, zodat de terminal-prompt direct weer beschikbaar is.
+.B manp
+zet de opgegeven Linux man-pagina via
+.BR man (1)
+en
+.BR groff (1)
+om naar een PDF-document en opent dit met
+.BR xdg-open (1)
+in de standaard PDF-viewer op de achtergrond, zodat de terminal-prompt direct
+weer beschikbaar is.
+.br
 Vooraf wordt met
 .BR man (1)
 gecontroleerd of de gevraagde pagina daadwerkelijk op het systeem bestaat.
+.br
+Door de volledige opmaak-engine te gebruiken worden onder andere
+.BR tbl (1)-tabellen
+en typografie nauwkeurig weergegeven.
+.br
+Na het sluiten van de viewer wordt het tijdelijke PDF-bestand automatisch
+verwijderd.
 
 .SH OPTIES
 .TP
@@ -42,7 +55,7 @@ Open de standaard man-pagina voor
 .PP
 .RS 4
 .EX
-mang printf
+manp printf
 .EE
 .RE
 .PP
@@ -52,14 +65,15 @@ uit sectie 3:
 .PP
 .RS 4
 .EX
-mang 3 printf
-mang 'printf(3)'
+manp 3 printf
+manp 'printf(3)'
 .EE
 .RE
-.SH AFSLUITSTATUS
+
+.SH STOPSTATUS
 .TP
 .B 0
-De man-pagina is gevonden en geopend in Yelp, of de hulptekst is getoond.
+De man-pagina is gevonden en geopend als PDF, of de hulptekst is getoond.
 .TP
 .B 1
 Ongeldige optie, onjuist aantal argumenten of de man-pagina bestaat niet.
@@ -67,11 +81,13 @@ Ongeldige optie, onjuist aantal argumenten of de man-pagina bestaat niet.
 .SH AUTEUR
 Geschreven door Karel Zimmer <info@karelzimmer.nl>.
 .br
-Gemaakt met hulp van Gemini (Google, 2026).
+Gemaakt met behulp van Gemini (Google, 2026).
 
 .SH LICENTIE
-CC0-1.0 (Publiek domein).
+CC0 1.0 (Publiek domein).
 
 .SH ZIE OOK
 .BR man (1),
-.BR yelp (1)
+.BR groff (1),
+.BR tbl (1),
+.BR xdg-open (1)
