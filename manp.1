@@ -49,6 +49,14 @@ verwijderd.
 .BR \-h ", " \-\-help
 Toon een korte gebruiksaanwijzing en sluit af.
 
+.SH STOPSTATUS
+.TP
+.B 0
+De man-pagina is gevonden en geopend als PDF, of de hulptekst is getoond.
+.TP
+.B 1
+Ongeldige optie, onjuist aantal argumenten of de man-pagina bestaat niet.
+
 .SH VOORBEELDEN
 Open de standaard man-pagina voor
 .BR printf (1):
@@ -69,14 +77,6 @@ manp 3 printf
 manp 'printf(3)'
 .EE
 .RE
-
-.SH STOPSTATUS
-.TP
-.B 0
-De man-pagina is gevonden en geopend als PDF, of de hulptekst is getoond.
-.TP
-.B 1
-Ongeldige optie, onjuist aantal argumenten of de man-pagina bestaat niet.
 
 .SH AUTEURS
 Geschreven door Karel Zimmer <info@karelzimmer.nl>.
