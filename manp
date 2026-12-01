@@ -68,7 +68,7 @@ if [[ $# -eq 1 ]]; then
     #     page="${BASH_REMATCH[1]}"
     #     section="${BASH_REMATCH[2]}"
     # Deze aanpak gebruikt Bash-parameterexpansie.
-    if [[ "$1" == *\(*\) ]]; then
+    if [[ $1 == *\(*\) ]]; then
         page=${1%%(*}
         section=${1#*(}
         section=${section%)}
@@ -78,14 +78,14 @@ if [[ $# -eq 1 ]]; then
     fi
 elif [[ $# -eq 2 ]]; then
     if [[ "$1" =~ ^[0-9] ]]; then
-        section="$1"
-        page="$2"
+        section=$1
+        page=$2
     else
-        section=""
+        section=''
         page="$1-$2"
     fi
 elif [[ $# -eq 3 ]]; then
-    section="$1"
+    section=$1
     page="$2-$3"
 else
     usage >&2
