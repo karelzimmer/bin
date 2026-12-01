@@ -17,7 +17,7 @@ usage() {
     cat <<EOF
 Gebruik: ${0##*/} [SECTIE] PAGINA
          ${0##*/} 'PAGINA(SECTIE)'
-         ${0##*/} [-h |--help] [-u|--usage]
+         ${0##*/} [-h|--help] [-u|--usage]
 EOF
 }
 
@@ -37,19 +37,18 @@ Voorbeelden:
   ${0##*/} printf
   ${0##*/} 3 printf
   ${0##*/} 'printf(3)'
-
-Typ 'man ${0##*/}' voor meer informatie.
 EOF
 }
 
 case "$1" in
     -h | --h | --he | --hel | --help )
         help
+        printf '\n%s\n'  "Typ 'man ${0##*/}' voor meer informatie."
         exit 0
         ;;
     -u | --u | --us | --usa | --usag | --usage )
         usage
-        printf '\n%s\n'  "Typ '${0##*/} --help' voor meer informatie." >&2
+        printf '\n%s\n'  "Typ '${0##*/} --help' voor meer informatie."
         exit 0
         ;;
     -* )
