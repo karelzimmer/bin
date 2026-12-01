@@ -72,7 +72,7 @@ if ! man -w ${section:+$section} "$page" &> /dev/null; then
     exit 1
 fi
 
-tmp_pdf=$(mktemp "/tmp/man-${page}${section:+.$section}.XXXXXX.pdf")
+tmp_pdf=/tmp/man-${page}${section:+.$section}.pdf
 man --troff-device=pdf ${section:+"$section"} "$page" > "$tmp_pdf"
 
 (
