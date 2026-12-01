@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # #############################################################################
-# SPDX-FileComment: Git merge squash of a local branch
+# SPDX-FileComment: Git squashed commit of a local branch
 #
 # SPDX-FileCopyrightText: Karel Zimmer <info@karelzimmer.nl>
 # SPDX-License-Identifier: CC0-1.0
@@ -33,7 +33,7 @@ clear -x
 
 printf '%b\n' "$LINE
 
-    Git squash merge in 9 stappen.
+    Git squashed commit in 9 stappen.
     Werkt het beste in twee aparte terminals door te kopiëren en te plakken.
 
     Het volgende dient te worden uitgevoerd ${BLUE}per repo${NORMAL}.
