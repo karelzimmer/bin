@@ -75,8 +75,16 @@ if [[ $# -eq 1 ]]; then
         section=''
     fi
 elif [[ $# -eq 2 ]]; then
-    section=$1
-    page=$2
+    if [[ "$1" =~ ^[0-9] ]]; then
+        section="$1"
+        page="$2"
+    else
+        section=""
+        page="$1-$2"
+    fi
+elif [[ $# -eq 3 ]]; then
+    section="$1"
+    page="$2-$3"
 else
     usage >&2
     exit 1

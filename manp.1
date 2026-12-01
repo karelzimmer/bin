@@ -6,7 +6,7 @@
 .\"# ###########################################################################
 .\"# Created with the help of Gemini (Google, 2026).
 
-.TH "MANP" "1" "4.2.1" "manp" "Gebruikersopdrachten"
+.TH "MANP" "1" "december 2026" "manp" "Gebruikersopdrachten"
 
 .SH NAAM
 manp \- open een man-pagina als opgemaakte PDF
@@ -17,10 +17,15 @@ manp \- open een man-pagina als opgemaakte PDF
 .I pagina
 .br
 .B manp
+.RI [ sectie ]
+.I commando subcommando
+.br
+.B manp
 .IB 'pagina ( sectie )'
 .br
 .B manp
 .RB [ \-h | \-\-help ]
+.RB [ \-u | \-\-usage ]
 
 .SH BESCHRIJVING
 .B manp
@@ -47,7 +52,10 @@ verwijderd.
 .SH OPTIES
 .TP
 .BR \-h ", " \-\-help
-Toon een korte gebruiksaanwijzing en sluit af.
+Toon een korte omschrijving van de beschikbare opties en sluit af.
+.TP
+.BR \-u ", " \-\-usage
+Toon de beschikbare opties en sluit af.
 
 .SH STOPSTATUS
 .TP
@@ -56,6 +64,12 @@ De man-pagina is gevonden en geopend als PDF, of de hulptekst is getoond.
 .TP
 .B 1
 Ongeldige optie, onjuist aantal argumenten of de man-pagina bestaat niet.
+
+.SH BESTANDEN
+.TP
+.I /tmp/man-*.pdf
+Tijdelijk gegenereerd PDF-bestand dat na het sluiten van de viewer wordt
+verwijderd.
 
 .SH VOORBEELDEN
 Open de standaard man-pagina voor
@@ -77,6 +91,19 @@ manp 3 printf
 manp 'printf(3)'
 .EE
 .RE
+.PP
+Open een man-pagina van een subcommando (zoals
+.BR git-pull (1)
+of
+.BR ip-link (8)):
+.PP
+.RS 4
+.EX
+manp git pull
+manp 1 git pull
+manp ip link
+.EE
+.RE
 
 .SH AUTEURS
 Geschreven door Karel Zimmer <info@karelzimmer.nl>.
@@ -87,7 +114,7 @@ Gemaakt met behulp van Gemini (Google, 2026).
 CC0 1.0 (Publiek domein).
 
 .SH ZIE OOK
-.BR man (1),
 .BR groff (1),
+.BR man (1),
 .BR tbl (1),
 .BR xdg-open (1)
