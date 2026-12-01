@@ -31,7 +31,7 @@ Opent een man-pagina als opgemaakte PDF.
 
 Opties:
   -h, --help    Toon deze hulptekst en sluit af
-  -u, --usage   Toon een korte gebruikssamenvatting
+  -u, --usage   Toon een korte gebruikssamenvatting en sluit af
 
 Voorbeelden:
   ${0##*/} printf
