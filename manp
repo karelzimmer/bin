@@ -16,6 +16,7 @@ mandb --user-db &> /dev/null
 usage() {
     cat <<EOF
 Gebruik: ${0##*/} [SECTIE] PAGINA
+         ${0##*/} [SECTIE] COMMANDO SUBCOMMANDO
          ${0##*/} 'PAGINA(SECTIE)'
          ${0##*/} [-h|--help] [-u|--usage]
 EOF
@@ -24,6 +25,7 @@ EOF
 help() {
     cat <<EOF
 Gebruik: ${0##*/} [SECTIE] PAGINA
+         ${0##*/} [SECTIE] COMMANDO SUBCOMMANDO
          ${0##*/} 'PAGINA(SECTIE)'
          ${0##*/} [OPTIES]
 
