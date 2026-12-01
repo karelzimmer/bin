@@ -44,7 +44,7 @@ $LINE
 
 ${BLUE}Voorbereiden${NORMAL}
  * 1. git branch                          # noteer de samen te voegen branch
- * 2. branch=                             # stel naam van de squash branch in
+ * 2. branch=                             # stel de naam van squash branch in
  * 3. git switch main                     # schakel over naar de main branch
 
 ${BLUE}Samenvoegen${NORMAL}
