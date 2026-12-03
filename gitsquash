@@ -34,7 +34,6 @@ clear -x
 printf '%b\n' "$LINE
 
     Git squashed commit in 9 stappen.
-    Werkt het beste in twee aparte terminals door te kopiëren en te plakken.
 
     Het volgende dient te worden uitgevoerd ${BLUE}per repo${NORMAL}.
     De ${BLUE}squash branch${NORMAL}: alle stappen éénmalig
