@@ -16,7 +16,7 @@
 # host: a-z, A-Z, 0-9, -
 # user: a-z, A-Z, 0-9, -, _ (let op underscore i.c.m. parameter expansion)
 
-# *** Variatie #1 *** Hernoem van BACKUP-user@host naar BACKUP_host_user
+# Variatie #1 Hernoem van BACKUP-user@host naar BACKUP_host_user
 # Voorbeeld: BACKUP-karel_zimmer@pc06 -> BACKUP_pc06_karel_zimmer
 # for file in BACKUP-*; do
 # OLD echo + cut:
@@ -31,7 +31,7 @@
 #     # mv --verbose "$file" "BACKUP_${host}_${user}"
 # done
 
-# *** Variatie #2 *** Hernoem van BACKUP_host_user naar backup_host_user
+# Variatie #2 Hernoem van BACKUP_host_user naar backup_host_user
 # Voorbeeld: BACKUP_pc06_karel_zimmer -> backup_pc06_karel_zimmer
 for file in BACKUP_*; do
 # OLD echo + cut:
