@@ -26,13 +26,13 @@ readonly GITROOT
 
 gpg     --yes                                                       \
         --output    "$GITROOT/kz-scripts/usr/bin/kz-install.sh.gpg" \
-        --sign      "$HOME/kz-install.sh.gpg"
+        --sign      "$HOME/kz-install-gpg.sh"
 printf  '%s\n'                                                      \
         "'$GITROOT/kz-scripts/usr/bin/kz-install.sh.gpg' is aangemaakt"
 
 gpg     --yes                                                       \
         --output    "$GITROOT/kz-scripts/usr/bin/kz-setup.sh.gpg"   \
-        --sign      "$HOME/kz-setup.sh.gpg"
+        --sign      "$HOME/kz-setup-gpg.sh"
 printf  '%s\n'                                                      \
         "'$GITROOT/kz-scripts/usr/bin/kz-setup.sh.gpg' is aangemaakt"
 

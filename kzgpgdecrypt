@@ -25,16 +25,16 @@ readonly GITROOT
 # #############################################################################
 
 gpg     --yes                                           \
-        --output    "$HOME/kz-install.sh.gpg"           \
+        --output    "$HOME/kz-install-gpg.sh"           \
         --decrypt   "$GITROOT/kz-scripts/usr/bin/kz-install.sh.gpg"
 printf  '%s\n\n'                                        \
-        "'$HOME/kz-install.sh.gpg' is aangemaakt"
+        "'$HOME/kz-install-gpg.sh' is aangemaakt"
 
 gpg     --yes                                           \
-        --output    "$HOME/kz-setup.sh.gpg"             \
+        --output    "$HOME/kz-setup-gpg.sh"             \
         --decrypt   "$GITROOT/kz-scripts/usr/bin/kz-setup.sh.gpg"
 printf  '%s\n'                                          \
-        "'$HOME/kz-setup.sh.gpg' is aangemaakt"
+        "'$HOME/kz-setup-gpg.sh' is aangemaakt"
 
 printf  '\n%s\n%s\n'                                    \
         "Use \"kzgpgsign\" to sign the kz GPG files."   \
