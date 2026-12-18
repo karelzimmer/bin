@@ -37,5 +37,5 @@ printf  '%s\n'                                                      \
         "'$GITROOT/kz-scripts/usr/bin/kz-setup.sh.gpg' is aangemaakt"
 
 printf  '\n%s\n%s\n'                                                \
-        "Use \"kzgpgdelete\" to delete the decrypted kz GPG files." \
+        "Use \"kzgpgrm\" to remove the decrypted kz GPG files."     \
         "Use \"kzgpgdecrypt\" to decrypt the kz GPG files."

@@ -38,4 +38,4 @@ printf  '%s\n'                                          \
 
 printf  '\n%s\n%s\n'                                    \
         "Use \"kzgpgsign\" to sign the kz GPG files."   \
-        "Use \"kzgpgdelete\" to delete the decrypted kz GPG files."
+        "Use \"kzgpgrm\" to remove the decrypted kz GPG files."
