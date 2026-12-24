@@ -21,8 +21,12 @@
 # Main
 # #############################################################################
 
-rm --verbose "$HOME/kz-*-gpg.sh"
+rm      --verbose                                           \
+        "$HOME/kz-install-gpg.sh"
 
+rm      --verbose                                           \
+        "$HOME/kz-setup-gpg.sh"
+        
 printf  '\n%s\n%s\n'                                        \
         "Use \"kzgpgdecrypt\" to decrypt the kz GPG files." \
         "Use \"kzgpgsign\" to sign the kz GPG files."
