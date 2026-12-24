@@ -21,11 +21,7 @@
 # Main
 # #############################################################################
 
-rm      --verbose                                           \
-        "$HOME/kz-install-gpg.sh"
-
-rm      --verbose                                           \
-        "$HOME/kz-setup-gpg.sh"
+rm --verbose "$HOME/kz-*-gpg.sh"
 
 printf  '\n%s\n%s\n'                                        \
         "Use \"kzgpgdecrypt\" to decrypt the kz GPG files." \
