@@ -55,8 +55,8 @@ for REPO in $REPOS; do
     if [[ $REPO = "$USER_NAME" ]]; then
         continue
     fi
-    # Repo bin in HOME, others in PROJECTS directory, if available.
-    if [[ $REPO = 'bin' ]]; then
+    # Repo bin and C in HOME, others in PROJECTS directory, if available.
+    if [[ $REPO = 'bin' || $REPO = 'C' ]]; then
         GITROOT=$HOME
     else
         GITROOT=$(xdg-user-dir PROJECTS 2> /dev/null || echo "$HOME")
