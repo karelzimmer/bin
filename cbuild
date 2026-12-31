@@ -7,19 +7,29 @@
 # #############################################################################
 # Created with the help of Gemini (Google, 2026).
 
+
+# #############################################################################
+# Initialisatie
+# #############################################################################
+
 # Script-hardening.
 set -o errexit
 set -o errtrace
 set -o nounset
 set -o pipefail
 
-declare -i run_mode=0
-declare -i split=0
 declare -a gcc_args=()
 declare -a prog_args=()
-declare src=''
+declare -i run_mode=0
+declare -i split=0
 declare base=''
 declare out=''
+declare src=''
+
+
+# #############################################################################
+# Verwerking van argumenten
+# #############################################################################
 
 if [ "${1-}" = '-r' ]; then
     run_mode=1
@@ -53,7 +63,10 @@ for arg in "$@"; do
     fi
 done
 
-# --- BUILD (altijd naar bin/NAAM) ---
+
+# #############################################################################
+# Build (altijd naar bin/NAAM)
+# #############################################################################
 mkdir -p bin
 
 base="${src##*/}"
@@ -63,7 +76,10 @@ out="bin/$base"
 echo "Compileren: $src -> $out"
 gcc -Wall -Wextra -O2 "$src" "${gcc_args[@]}" -o "$out"
 
-# --- UITVOEREN (alleen bij -r) ---
+
+# #############################################################################
+# Uitvoeren (alleen bij -r)
+# #############################################################################
 if [ $run_mode -eq 1 ]; then
     "./$out" "${prog_args[@]}"
 fi
