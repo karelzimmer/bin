@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# #############################################################################
+# SPDX-FileComment: C build and execute script
+#
+# SPDX-FileCopyrightText: Karel Zimmer <info@karelzimmer.nl>
+# SPDX-License-Identifier: CC0-1.0
+# #############################################################################
+# Created with the help of Gemini (Google, 2026).
+
+# Script-hardening.
+set -o errexit
+set -o errtrace
+set -o nounset
+set -o pipefail
+
+declare -i run_mode=0
+declare -i split=0
+declare -a gcc_args=()
+declare -a prog_args=()
+declare src=''
+declare base=''
+declare out=''
+
+if [ "${1-}" = '-r' ]; then
+    run_mode=1
+    shift
+fi
+
+if [ $# -lt 1 ]; then
+    echo 'Gebruik:'
+    echo '  Build:          cbuild NAAM[.c] [GCC-FLAGS]'
+    echo '  Compile & Run:  cbuild -r NAAM[.c] [GCC-FLAGS] [-- PROGRAMMA-ARGS]'
+    exit 1
+fi
+
+# Voeg automatisch .c toe als de extensie ontbreekt (cbuild x -> x.c)
+src="${1%.c}.c"
+shift
+
+if [ ! -f "$src" ]; then
+    echo "Fout: bestand '$src' niet gevonden"
+    exit 1
+fi
+
+# Splits gcc-flags en programma-argumenten (gescheiden door '--')
+for arg in "$@"; do
+    if [ "$arg" = '--' ]; then
+        split=1
+    elif [ $split -eq 0 ]; then
+        gcc_args+=("$arg")
+    else
+        prog_args+=("$arg")
+    fi
+done
+
+# --- BUILD (altijd naar bin/NAAM) ---
+mkdir -p bin
+
+base="${src##*/}"
+base="${base%.c}"
+out="bin/$base"
+
+echo "Compileren: $src -> $out"
+gcc -Wall -Wextra -O2 "$src" "${gcc_args[@]}" -o "$out"
+
+# --- UITVOEREN (alleen bij -r) ---
+if [ $run_mode -eq 1 ]; then
+    "./$out" "${prog_args[@]}"
+fi
