@@ -22,6 +22,7 @@ declare -a gcc_args=()
 declare -a prog_args=()
 declare -i run_mode=0
 declare -i split=0
+declare -r bin_dir="$HOME/C/bin"
 declare base=''
 declare out=''
 declare src=''
@@ -65,13 +66,13 @@ done
 
 
 # #############################################################################
-# Build (altijd naar bin/NAAM)
+# Build (altijd naar $HOME/C/bin/NAAM)
 # #############################################################################
-mkdir -p bin
+mkdir -p "$bin_dir"
 
 base="${src##*/}"
 base="${base%.c}"
-out="bin/$base"
+out="$bin_dir/$base"
 
 echo "Compileren: $src -> $out"
 gcc -Wall -Wextra -O2 "$src" "${gcc_args[@]}" -o "$out"
@@ -81,5 +82,5 @@ gcc -Wall -Wextra -O2 "$src" "${gcc_args[@]}" -o "$out"
 # Uitvoeren (alleen bij -r)
 # #############################################################################
 if [ $run_mode -eq 1 ]; then
-    "./$out" "${prog_args[@]}"
+    "$out" "${prog_args[@]}"
 fi
