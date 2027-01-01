@@ -14,28 +14,28 @@
 GITROOT=$(xdg-user-dir PROJECTS 2> /dev/null || echo "$HOME")
 readonly GITROOT
 
-
-# #############################################################################
-# Globals
-# #############################################################################
+readonly -a  FILES=(
+    "$GITROOT/kz-scripts/usr/bin/kz-install.sh.gpg -> $HOME/kz-install-gpg.sh"
+    "$GITROOT/kz-scripts/usr/bin/kz-setup.sh.gpg -> $HOME/kz-setup-gpg.sh"
+    )
 
 
 # #############################################################################
 # Main
 # #############################################################################
 
-gpg     --yes                                           \
-        --output    "$HOME/kz-install-gpg.sh"           \
-        --decrypt   "$GITROOT/kz-scripts/usr/bin/kz-install.sh.gpg"
-printf  '%s\n\n'                                        \
-        "'$HOME/kz-install-gpg.sh' is aangemaakt"
+for file in "${!FILES[@]}"; do
+    input="${FILES[$file]%% -> *}"
+    output="${FILES[$file]#* -> }"
 
-gpg     --yes                                           \
-        --output    "$HOME/kz-setup-gpg.sh"             \
-        --decrypt   "$GITROOT/kz-scripts/usr/bin/kz-setup.sh.gpg"
-printf  '%s\n'                                          \
-        "'$HOME/kz-setup-gpg.sh' is aangemaakt"
+    gpg     --yes                   \
+            --output    "$output"   \
+            --decrypt   "$input"
 
-printf  '\n%s\n%s\n'                                    \
+    printf  '%s\n\n'                \
+            "'$output' is aangemaakt"
+done
+
+printf  '%s\n%s\n'                                      \
         "Use \"kzgpgsign\" to sign the kz GPG files."   \
         "Use \"kzgpgrm\" to remove the decrypted kz GPG files."
