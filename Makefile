@@ -1,14 +1,16 @@
 CC      = gcc
 CFLAGS  = -O2 -Wall -Wextra
-SRC     = gitsquash.c
 PREFIX ?= $(HOME)
-OUT     = $(DESTDIR)$(PREFIX)/bin/gitsquash
+BINDIR  = $(DESTDIR)$(PREFIX)/bin
+
+SRCS    = $(wildcard *.c)
+OUTS    = $(patsubst %.c,$(BINDIR)/%,$(SRCS))
 
 .PHONY: all install
 
-all: $(OUT)
+all: $(OUTS)
 
-install: $(OUT)
+install: $(OUTS)
 
-$(OUT): $(SRC)
+$(BINDIR)/%: %.c
 	$(CC) $(CFLAGS) $< -o $@
