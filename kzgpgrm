@@ -26,5 +26,5 @@ for file in "${!FILES[@]}"; do
 done
 
 printf '\n'
-printf '%s\n' "Use \"kzgpgdecrypt\" to decrypt the kz GPG files."
-printf '%s\n' "Use \"kzgpgsign\" to sign the kz GPG files."
+printf '%s\n' 'Use "kzgpgdecrypt" to decrypt the kz GPG files.'
+printf '%s\n' 'Use "kzgpgsign" to sign the kz GPG files.'

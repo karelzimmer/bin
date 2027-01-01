@@ -33,5 +33,5 @@ for file in "${!FILES[@]}"; do
     printf '%s\n\n' "'$output' is aangemaakt"
 done
 
-printf '%s\n' "Use \"kzgpgsign\" to sign the kz GPG files."
-printf '%s\n' "Use \"kzgpgrm\" to remove the decrypted kz GPG files."
+printf '%s\n' 'Use "kzgpgsign" to sign the kz GPG files.'
+printf '%s\n' 'Use "kzgpgrm" to remove the decrypted kz GPG files.'
