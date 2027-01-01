@@ -32,12 +32,12 @@ declare src=''
 # Verwerking van argumenten
 # #############################################################################
 
-if [ "${1-}" = '-r' ]; then
+if [[ "${1-}" = '-r' ]]; then
     run_mode=1
     shift
 fi
 
-if [ $# -lt 1 ]; then
+if [[ $# -lt 1 ]]; then
     echo 'Gebruik:'
     echo '  Build:          cbuild NAAM[.c] [GCC-FLAGS]'
     echo '  Compile & Run:  cbuild -r NAAM[.c] [GCC-FLAGS] [-- PROGRAMMA-ARGS]'
@@ -48,16 +48,16 @@ fi
 src="${1%.c}.c"
 shift
 
-if [ ! -f "$src" ]; then
+if [[ ! -f "$src" ]]; then
     echo "Fout: bestand '$src' niet gevonden"
     exit 1
 fi
 
 # Splits gcc-flags en programma-argumenten (gescheiden door '--')
 for arg in "$@"; do
-    if [ "$arg" = '--' ]; then
+    if [[ "$arg" = '--' ]]; then
         split=1
-    elif [ $split -eq 0 ]; then
+    elif [[ $split -eq 0 ]]; then
         gcc_args+=("$arg")
     else
         prog_args+=("$arg")
@@ -81,6 +81,6 @@ gcc -Wall -Wextra -O2 "$src" "${gcc_args[@]}" -o "$out"
 # #############################################################################
 # Uitvoeren (alleen bij -r)
 # #############################################################################
-if [ $run_mode -eq 1 ]; then
+if [[ $run_mode -eq 1 ]]; then
     "$out" "${prog_args[@]}"
 fi
