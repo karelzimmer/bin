@@ -4,6 +4,7 @@
 // SPDX-FileCopyrightText: Karel Zimmer <info@karelzimmer.nl>
 // SPDX-License-Identifier: CC0-1.0
 // ############################################################################
+// Created with the help of Gemini (Google, 2027).
 
 // ############################################################################
 // Includes
@@ -12,6 +13,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+
 
 // ############################################################################
 // Constants & Types
@@ -27,6 +29,7 @@ typedef struct {
     const char *cmd;        // Het git-commando
     const char *desc;       // De toelichting achter '#'
 } Step;
+
 
 // ############################################################################
 // Data
@@ -66,6 +69,7 @@ static const Step STEPS[] = {
 
 #define STEP_COUNT (sizeof(STEPS) / sizeof(STEPS[0]))
 
+
 // ############################################################################
 // Helper functions
 // ############################################################################
@@ -76,6 +80,7 @@ static void print_line(void) {
     }
     putchar('\n');
 }
+
 
 // ############################################################################
 // Main
