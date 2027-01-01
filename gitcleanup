@@ -33,7 +33,7 @@ cmd=''
 printf '%s\n' 'Zoek naar alle Git-repositories in de Persoonlijke map...'
 
 while read -r REPO; do
-    printf "\n${BLUE}Cleanup %s${NORMAL}\n" "$REPO"
+    printf "\n${BLUE}Cleanup: %s${NORMAL}\n" "$REPO"
     cd "$HOME/$REPO" || exit 1
 
     cmd='git count-objects # Pre cleanup'
