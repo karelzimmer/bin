@@ -36,6 +36,6 @@ for file in "${!FILES[@]}"; do
             "'$output' is aangemaakt"
 done
 
-printf  '%s\n%s\n'                                              \
+printf  '\n%s\n%s\n'                                            \
         "Use \"kzgpgrm\" to remove the decrypted kz GPG files." \
         "Use \"kzgpgdecrypt\" to decrypt the kz GPG files."
