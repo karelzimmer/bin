@@ -24,7 +24,7 @@ readonly -a FILES=(
 for file in "${!FILES[@]}"; do
     rm --verbose "${FILES[$file]}"
 done
-        
-printf  '\n%s\n%s\n'                                        \
-        "Use \"kzgpgdecrypt\" to decrypt the kz GPG files." \
-        "Use \"kzgpgsign\" to sign the kz GPG files."
+
+printf '\n'
+printf '%s\n' "Use \"kzgpgdecrypt\" to decrypt the kz GPG files."
+printf '%s\n' "Use \"kzgpgsign\" to sign the kz GPG files."

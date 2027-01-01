@@ -51,8 +51,9 @@ int main(void) {
         }
     }
 
-    printf("\nUse \"kzgpgdecrypt\" to decrypt the kz GPG files.\n"
-           "Use \"kzgpgsign\" to sign the kz GPG files.\n");
+    printf("\n");
+    printf("Use \"kzgpgdecrypt\" to decrypt the kz GPG files.\n");
+    printf("Use \"kzgpgsign\" to sign the kz GPG files.\n");
 
     return status;
 }

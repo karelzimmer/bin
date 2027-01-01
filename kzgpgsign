@@ -28,14 +28,10 @@ for file in "${!FILES[@]}"; do
     input="${FILES[$file]%% -> *}"
     output="${FILES[$file]#* -> }"
 
-    gpg     --yes                   \
-            --output    "$output"   \
-            --sign      "$input"
+    gpg --yes --verbose --output "$output" --sign "$input"
 
-    printf  '%s\n'                  \
-            "'$output' is aangemaakt"
+    printf '%s\n\n' "'$output' is aangemaakt"
 done
 
-printf  '\n%s\n%s\n'                                            \
-        "Use \"kzgpgrm\" to remove the decrypted kz GPG files." \
-        "Use \"kzgpgdecrypt\" to decrypt the kz GPG files."
+printf '%s\n' "Use \"kzgpgrm\" to remove the decrypted kz GPG files."
+printf '%s\n' "Use \"kzgpgdecrypt\" to decrypt the kz GPG files."
